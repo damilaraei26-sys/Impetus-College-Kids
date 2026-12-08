@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greetings from Impetus college</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      /* Vibrant Festive Background */
+      background: radial-gradient(circle at 20% 20%, #ff4e50 0%, transparent 45%),
+                  radial-gradient(circle at 80% 80%, #11998e 0%, transparent 50%),
+                  linear-gradient(135deg, #2b0916 0%, #5c0a1e 50%, #143628 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      perspective: 1500px;
+      padding: 20px;
+    }
+
+    /* Twinkling String Lights at the Top */
+    .lights-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .bulb {
+      width: 16px;
+      height: 22px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: twinkle 1.4s infinite alternate;
+    }
+    .bulb:nth-child(4n+1) { background: #ff2a55; box-shadow: 0 0 18px #ff2a55; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd700; box-shadow: 0 0 18px #ffd700; animation-delay: 0.35s; }
+    .bulb:nth-child(4n+3) { background: #00f5d4; box-shadow: 0 0 18px #00f5d4; animation-delay: 0.7s; }
+    .bulb:nth-child(4n+4) { background: #38b000; box-shadow: 0 0 18px #38b000; animation-delay: 1.05s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.15); }
+    }
+
+    /* 3D Card Container */
+    .card-container {
+      width: 390px;
+      height: 510px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1s ease;
+      cursor: pointer;
+      margin-top: 25px;
+    }
+
+    .card-container.open {
+      transform: translateX(185px);
+    }
+
+    /* Colorful Front Cover */
+    .card-front {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #d90429 0%, #ef233c 45%, #b5179e 100%);
+      border: 5px solid #ffd700;
+      border-radius: 20px;
+      transform-origin: left;
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+      color: white;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.5), 0 0 25px rgba(255, 215, 0, 0.5);
+      z-index: 2;
+    }
+
+    .card-container.open .card-front {
+      transform: rotateY(-165deg);
+    }
+
+    /* Colorful Inside Right Page */
+    .card-inside {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #fffdf5 0%, #fff3d6 60%, #ffe5ec 100%);
+      border: 5px solid #ffd700;
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      color: #1b4332;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.45), 0 0 25px rgba(255, 215, 0, 0.4);
+      z-index: 1;
+    }
+
+    .tree-icon {
+      font-size: 5.2rem;
+      margin: 5px 0;
+      animation: floatTree 2.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9));
+    }
+
+    @keyframes floatTree {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      color: #fff3b0;
+      font-size: 2.1rem;
+      margin: 10px 0;
+      text-shadow: 2px 3px 6px rgba(0,0,0,0.45);
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .inside-title {
+      background: linear-gradient(90deg, #d90429, #2b9348);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.85rem;
+      margin: 0;
+      font-weight: 800;
+    }
+
+    .festive-divider {
+      font-size: 1.3rem;
+      letter-spacing: 6px;
+      margin: 6px 0;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #2b2d42;
+      font-weight: 500;
+    }
+
+    .highlight-wish {
+      background: linear-gradient(90deg, #d90429, #f77f00);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(217, 4, 41, 0.25);
+    }
+
+    .signature {
+      font-weight: bold;
+      color: #1b4332;
+      font-size: 1rem;
+      border-top: 2px dashed #f77f00;
+      padding-top: 10px;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #ffd700, #ffb703);
+      color: #7f0000;
+      border: none;
+      padding: 13px 26px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      transition: transform 0.2s;
+    }
+
+    .btn:hover { transform: scale(1.07); }
+
+    .controls {
+      margin-top: 22px;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .controls button {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      color: white;
+      border: 2px solid #ffd700;
+      padding: 9px 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .controls button:hover {
+      background: #ffd700;
+      color: #5c0a1e;
+    }
+
+    /* Snowflakes */
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: white;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(105vh); }
+    }
+
+    /* Mobile Responsive Fix for Parents' Phones */
+    @media (max-width: 650px) {
+      .card-container { width: 88vw; height: 470px; }
+      .card-container.open { transform: translateX(0) scale(0.96); }
+      .card-container.open .card-front { transform: rotateY(-180deg); opacity: 0.1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Twinkling Lights -->
+  <div class="lights-bar" id="lightsBar"></div>
+
+  <div class="card-container" id="card" onclick="toggleCard()">
+    <!-- Front Cover -->
+    <div class="card-front">
+      <div class="badge">✨ SPECIAL HOLIDAY EDITION ✨</div>
+      <div class="tree-icon">🎄</div>
+      <h1>Merry Christmas & Happy New Year!</h1>
+      <p style="font-size: 1.05rem; color: #fff3b0; margin: 5px 0;">
+        For Our Principal, Teachers, Parents & Students
+      </p>
+      <button class="btn">🎁 Tap to Open Card 🎁</button>
+    </div>
+
+    <!-- Inside Message -->
+    <div class="card-inside">
+      <div>
+        <h2 class="inside-title">Season's Greetings from Impetus College! 🎅</h2>
+        <div class="festive-divider">⭐🔔🎁🔔⭐</div>
+        <p class="message">
+          May the joy, peace, and love of Christ fill your homes this Christmas season. 
+          Thank you to our wonderful teachers and parents for guiding and supporting us all year long!
+        </p>
+        <div class="highlight-wish">
+          🎉 Wishing Everyone a Bright & Prosperous New Year! 🎉
+        </div>
+      </div>
+      <div class="signature">
+        Coded with ❤️ by<br>
+        Impetus College Coding Club
+      </div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="toggleCard()">📖 Open / Close Card</button>
+    <button onclick="playFullCarol()">🎵 Play Full Carol</button>
+    <button onclick="stopCarol()">⏹ Stop Music</button>
+  </div>
+
+  <script>
+    let isOpen = false;
+    let activeAudioCtx = null;
+
+    // Generate 18 twinkling bulbs across the top
+    const lightsBar = document.getElementById("lightsBar");
+    for (let i = 0; i < 18; i++) {
+      const bulb = document.createElement("div");
+      bulb.className = "bulb";
+      lightsBar.appendChild(bulb);
+    }
+
+    function toggleCard() {
+      const card = document.getElementById("card");
+      isOpen = !isOpen;
+      if (isOpen) {
+        card.classList.add("open");
+        playFullCarol();
+        burstConfetti();
+      } else {
+        card.classList.remove("open");
+        stopCarol();
+      }
+    }
+
+    // Continuous Colorful Snow & Stars
+    const flakes = ["❄", "✨", "❅", "⭐"];
+    for (let i = 0; i < 45; i++) {
+      let flake = document.createElement("div");
+      flake.className = "snowflake";
+      flake.innerHTML = flakes[i % flakes.length];
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.fontSize = (Math.random() * 18 + 10) + "px";
+      flake.style.animationDuration = (Math.random() * 5 + 4) + "s";
+      flake.style.opacity = Math.random() * 0.8 + 0.2;
+      document.body.appendChild(flake);
+    }
+
+    // Confetti Celebration Burst
+    function burstConfetti() {
+      const colors = ["#ffd700", "#ff2a55", "#00f5d4", "#38b000", "#ff9e00", "#b5179e"];
+      for (let i = 0; i < 55; i++) {
+        let conf = document.createElement("div");
+        conf.style.position = "fixed";
+        conf.style.width = "11px";
+        conf.style.height = "11px";
+        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.left = "50%";
+        conf.style.top = "50%";
+        conf.style.borderRadius = i % 2 === 0 ? "50%" : "2px";
+        conf.style.zIndex = "999";
+        document.body.appendChild(conf);
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 280 + 90;
+        const dx = Math.cos(angle) * velocity;
+        const dy = Math.sin(angle) * velocity;
+
+        conf.animate([
+          { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+          { transform: `translate(${dx}px, ${dy}px) rotate(720deg)`, opacity: 0 }
+        ], {
+          duration: 1600,
+          easing: "cubic-bezier(0.1, 0.8, 0.3, 1)"
+        }).onfinish = () => conf.remove();
+      }
+    }
+
+    function stopCarol() {
+      if (activeAudioCtx) {
+        activeAudioCtx.close();
+        activeAudioCtx = null;
+      }
+    }
+
+    // Full Verse + Chorus of "We Wish You a Merry Christmas"
+    function playFullCarol() {
+      stopCarol();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      activeAudioCtx = ctx;
+
+      // Note frequencies (Hz)
+      const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23,
+            G4 = 392.00, A4 = 440.00, Bb4 = 466.16, C5 = 523.25;
+
+      const song = [
+        // "We wish you a Merry Christmas"
+        { f: C4, d: 0.32 }, { f: F4, d: 0.32 }, { f: F4, d: 0.16 }, { f: G4, d: 0.16 },
+        { f: F4, d: 0.16 }, { f: E4, d: 0.16 }, { f: D4, d: 0.32 }, { f: D4, d: 0.32 },
+
+        // "We wish you a Merry Christmas"
+        { f: D4, d: 0.32 }, { f: G4, d: 0.32 }, { f: G4, d: 0.16 }, { f: A4, d: 0.16 },
+        { f: G4, d: 0.16 }, { f: F4, d: 0.16 }, { f: E4, d: 0.32 }, { f: C4, d: 0.32 },
+
+        // "We wish you a Merry Christmas"
+        { f: C4, d: 0.32 }, { f: A4, d: 0.32 }, { f: A4, d: 0.16 }, { f: Bb4, d: 0.16 },
+        { f: A4, d: 0.16 }, { f: G4, d: 0.16 }, { f: F4, d: 0.32 }, { f: D4, d: 0.32 },
+
+        // "And a Happy New Year!"
+        { f: C4, d: 0.16 }, { f: C4, d: 0.16 }, { f: D4, d: 0.32 }, { f: G4, d: 0.32 },
+        { f: E4, d: 0.32 }, { f: F4, d: 0.65 },
+
+        // Chorus: "Good tidings we bring to you and your kin"
+        { f: C4, d: 0.32 }, { f: F4, d: 0.32 }, { f: F4, d: 0.32 }, { f: F4, d: 0.32 },
+        { f: E4, d: 0.64 }, { f: E4, d: 0.32 }, { f: F4, d: 0.32 }, { f: E4, d: 0.32 },
+        { f: D4, d: 0.32 }, { f: C4, d: 0.64 },
+
+        // "Good tidings for Christmas and a Happy New Year!"
+        { f: G4, d: 0.32 }, { f: A4, d: 0.32 }, { f: G4, d: 0.16 }, { f: F4, d: 0.16 },
+        { f: C5, d: 0.32 }, { f: C4, d: 0.32 }, { f: C4, d: 0.16 }, { f: C4, d: 0.16 },
+        { f: D4, d: 0.32 }, { f: G4, d: 0.32 }, { f: E4, d: 0.32 }, { f: F4, d: 0.85 }
+      ];
+
+      let time = ctx.currentTime + 0.05;
+      song.forEach(note => {
+        // Main chime tone
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(note.f, time);
+
+        // Soft harmonic bell overtone
+        const bell = ctx.createOscillator();
+        const bellGain = ctx.createGain();
+        bell.type = "sine";
+        bell.frequency.setValueAtTime(note.f * 2, time);
+
+        gain.gain.setValueAtTime(0.22, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + note.d + 0.15);
+
+        bellGain.gain.setValueAtTime(0.06, time);
+        bellGain.gain.exponentialRampToValueAtTime(0.001, time + note.d + 0.1);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        bell.connect(bellGain);
+        bellGain.connect(ctx.destination);
+
+        osc.start(time);
+        osc.stop(time + note.d + 0.15);
+        bell.start(time);
+        bell.stop(time + note.d + 0.1);
+
+        time += note.d + 0.05;
+      });
+    }
+  </script>
+</body>
+</html>
+
