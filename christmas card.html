@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teachers vs. Students Christmas Trivia</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1b4332, #081c15);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+      min-height: 100vh;
+    }
+    h1 {
+      color: #ffd166;
+      margin-bottom: 10px;
+      font-size: 2.2rem;
+    }
+    #turnIndicator {
+      background: #d90429;
+      color: white;
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      border: 2px solid #ffd166;
+    }
+    .scoreboard {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 25px;
+    }
+    .team {
+      background: #2d6a4f;
+      padding: 15px 35px;
+      border-radius: 15px;
+      border: 3px solid transparent;
+      min-width: 160px;
+      transition: all 0.3s ease;
+    }
+    .active-team {
+      border-color: #ffd166;
+      background: #40916c;
+      transform: scale(1.06);
+      box-shadow: 0 0 20px rgba(255, 209, 102, 0.5);
+    }
+    .score-num {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 5px 0 0 0;
+      color: #ffd166;
+    }
+    .quiz-box {
+      background: white;
+      color: #222;
+      max-width: 650px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .progress {
+      color: #666;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    #question {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #1b4332;
+    }
+    .option-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      font-size: 1.1rem;
+      background: #2b2d42;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #d90429;
+    }
+    .option-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    .correct-btn {
+      background: #2a9d8f !important;
+      opacity: 1 !important;
+      font-weight: bold;
+    }
+    .wrong-btn {
+      background: #e63946 !important;
+      opacity: 1 !important;
+    }
+    #feedback {
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-top: 15px;
+      min-height: 28px;
+    }
+    #nextBtn {
+      margin-top: 15px;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      background: #ffb703;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+    }
+    #nextBtn:hover {
+      background: #fb8500;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎄 Impetus College's Teachers vs. Students: Christmas Trivia 🎄</h1>
+  <div id="turnIndicator">Current Turn: Teachers</div>
+
+  <div class="scoreboard">
+    <div class="team active-team" id="teacherCard">
+      <h2>👩‍🏫 Teachers</h2>
+      <p class="score-num" id="teacherScore">0</p>
+    </div>
+    <div class="team" id="studentCard">
+      <h2>🎓 Students</h2>
+      <p class="score-num" id="studentScore">0</p>
+    </div>
+  </div>
+
+  <div class="quiz-box">
+    <div class="progress" id="progressText">Question 1 of 20</div>
+    <h2 id="question">Question loads here...</h2>
+    <div id="options"></div>
+    <p id="feedback"></p>
+    <button id="nextBtn" onclick="nextQuestion()">Next Turn ➡</button>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        q: "In which town was Jesus born according to the Bible?",
+        options: ["Nazareth", "Bethlehem", "Jerusalem"],
+        answer: 1
+      },
+      {
+        q: "What is the name of the angel who told Mary she would give birth to Jesus?",
+        options: ["Angel Michael", "Angel Raphael", "Angel Gabriel"],
+        answer: 2
+      },
+      {
+        q: "Which three gifts did the Wise Men bring to baby Jesus?",
+        options: ["Gold, Silver, and Myrrh", "Gold, Frankincense, and Myrrh", "Gold, Diamonds, and Incense"],
+        answer: 1
+      },
+      {
+        q: "Who was the wicked king who wanted to harm baby Jesus?",
+        options: ["King Herod", "King Solomon", "King Pharaoh"],
+        answer: 0
+      },
+      {
+        q: "Why did Joseph and Mary travel to Bethlehem before Jesus was born?",
+        options: ["To visit relatives", "For a government census", "To attend a wedding"],
+        answer: 1
+      },
+      {
+        q: "Where was baby Jesus laid right after He was born because there was no room at the inn?",
+        options: ["A wooden cradle", "A manger", "A royal bed"],
+        answer: 1
+      },
+      {
+        q: "Who were the very first people told by angels about the birth of Jesus?",
+        options: ["The Wise Men", "The Roman Governor", "Shepherds in the fields"],
+        answer: 2
+      },
+      {
+        q: "What does the name 'Emmanuel' mean?",
+        options: ["Prince of Peace", "God with us", "Savior of the world"],
+        answer: 1
+      },
+      {
+        q: "Which country did Joseph, Mary, and baby Jesus flee to for safety?",
+        options: ["Egypt", "Syria", "Ethiopia"],
+        answer: 0
+      },
+      {
+        q: "Who was Mary's cousin who gave birth to John the Baptist?",
+        options: ["Martha", "Elizabeth", "Hannah"],
+        answer: 1
+      },
+      {
+        q: "In the song 'The Twelve Days of Christmas', what was given on the 5th day?",
+        options: ["Five Golden Rings", "Five French Hens", "Five Turtle Doves"],
+        answer: 0
+      },
+      {
+        q: "Which country started the tradition of putting up a Christmas tree?",
+        options: ["United Kingdom", "Germany", "United States"],
+        answer: 1
+      },
+      {
+        q: "What color is Rudolph the Red-Nosed Reindeer's nose?",
+        options: ["Gold", "Green", "Red"],
+        answer: 2
+      },
+      {
+        q: "Which two New Testament books tell the story of Jesus' birth?",
+        options: ["Matthew and Luke", "Mark and John", "Acts and Romans"],
+        answer: 0
+      },
+      {
+        q: "What guided the Wise Men from the East to find Jesus?",
+        options: ["A bright star", "A map", "A flock of doves"],
+        answer: 0
+      },
+      {
+        q: "What was Joseph's profession?",
+        options: ["Fisherman", "Tax Collector", "Carpenter"],
+        answer: 2
+      },
+      {
+        q: "In the carol 'Silent Night', what words follow 'Silent night, holy night'?",
+        options: ["All is calm, all is bright", "Joy to the world, the Lord is come", "Angels we have heard on high"],
+        answer: 0
+      },
+      {
+        q: "What fruit is traditionally placed at the toe of a Christmas stocking?",
+        options: ["A banana", "An orange", "A mango"],
+        answer: 1
+      },
+      {
+        q: "How many Wise Men does the Bible specifically say visited Jesus?",
+        options: ["Exactly three", "Twelve", "The Bible does not give a number"],
+        answer: 2
+      },
+      {
+        q: "In what month do Christians around the world celebrate Christmas Day?",
+        options: ["November", "December", "January"],
+        answer: 1
+      }
+    ];
+
+    let current = 0;
+    let teacherScore = 0;
+    let studentScore = 0;
+    let currentTurn = "Teachers"; // Starts with Teachers, then alternates
+    let answered = false;
+
+    function updateTurnUI() {
+      document.getElementById("turnIndicator").innerText = `Current Turn: ${currentTurn}`;
+      const teacherCard = document.getElementById("teacherCard");
+      const studentCard = document.getElementById("studentCard");
+
+      if (currentTurn === "Teachers") {
+        teacherCard.classList.add("active-team");
+        studentCard.classList.remove("active-team");
+      } else {
+        studentCard.classList.add("active-team");
+        teacherCard.classList.remove("active-team");
+      }
+    }
+
+    function loadQuestion() {
+      answered = false;
+      updateTurnUI();
+      document.getElementById("feedback").innerText = "";
+      document.getElementById("nextBtn").style.display = "none";
+      document.getElementById("progressText").innerText = `Question ${current + 1} of ${quizData.length}`;
+
+      let item = quizData[current];
+      document.getElementById("question").innerText = item.q;
+      let optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+
+      item.options.forEach((opt, index) => {
+        let btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(index, btn);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, clickedBtn) {
+      if (answered) return; // Prevent double clicking
+      answered = true;
+
+      let correct = quizData[current].answer;
+      let feedback = document.getElementById("feedback");
+      let allBtns = document.querySelectorAll(".option-btn");
+
+      // Disable all buttons after answering
+      allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correct) {
+          btn.classList.add("correct-btn");
+        }
+      });
+
+      if (selected === correct) {
+        feedback.style.color = "#2a9d8f";
+        feedback.innerText = `✅ Correct! +1 Point for ${currentTurn}!`;
+
+        if (currentTurn === "Teachers") {
+          teacherScore++;
+          document.getElementById("teacherScore").innerText = teacherScore;
+        } else {
+          studentScore++;
+          document.getElementById("studentScore").innerText = studentScore;
+        }
+      } else {
+        clickedBtn.classList.add("wrong-btn");
+        feedback.style.color = "#e63946";
+        feedback.innerText = `❌ Wrong! No point for ${currentTurn}.`;
+      }
+
+      document.getElementById("nextBtn").style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < quizData.length) {
+        // Switch turn automatically
+        currentTurn = (currentTurn === "Teachers") ? "Students" : "Teachers";
+        loadQuestion();
+      } else {
+        showFinalResults();
+      }
+    }
+
+    function showFinalResults() {
+      document.getElementById("turnIndicator").innerText = "🎉 Game Over! 🎉";
+      document.getElementById("progressText").innerText = "Final Results";
+      
+      let winnerMsg = "";
+      if (teacherScore > studentScore) {
+        winnerMsg = `🏆 Teachers Win (${teacherScore} to ${studentScore})! Merry Christmas!`;
+      } else if (studentScore > teacherScore) {
+        winnerMsg = `🏆 Students Win (${studentScore} to ${teacherScore})! Merry Christmas!`;
+      } else {
+        winnerMsg = `🤝 It's a Tie (${teacherScore} each)! Merry Christmas to everyone!`;
+      }
+
+      document.getElementById("question").innerText = winnerMsg;
+      document.getElementById("options").innerHTML = "";
+      document.getElementById("feedback").innerText = "";
+
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.innerText = "🔄 Play Again";
+      nextBtn.style.display = "inline-block";
+      nextBtn.onclick = restartGame;
+    }
+
+    function restartGame() {
+      current = 0;
+      teacherScore = 0;
+      studentScore = 0;
+      currentTurn = "Teachers";
+      document.getElementById("teacherScore").innerText = "0";
+      document.getElementById("studentScore").innerText = "0";
+      const nextBtn = document.getElementById("nextBtn");
+      nextBtn.innerText = "Next Turn ➡";
+      nextBtn.onclick = nextQuestion;
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
+
